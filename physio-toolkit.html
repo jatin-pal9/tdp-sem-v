@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoveWell Campus – Digital Physiotherapy Toolkit for University Staff</title>
+<style>
+:root{--bg:#f6faf8;--surface:#fff;--text:#16302b;--muted:#53706a;--accent:#0f766e;--accent-t:#fff;--soft:#d9efea;--border:#cfe0db;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c19;--surface:#152824;--text:#e4f2ee;--muted:#9bb8b1;--accent:#4fd1c0;--accent-t:#06231f;--soft:#1d3a35;--border:#2a4943;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c19;--surface:#152824;--text:#e4f2ee;--muted:#9bb8b1;--accent:#4fd1c0;--accent-t:#06231f;--soft:#1d3a35;--border:#2a4943;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+nav b{font-size:1.1rem}nav div a{margin-left:16px;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav div a:hover{color:var(--accent)}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{max-width:600px;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-t);border:0;padding:11px 20px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--soft);color:var(--text)}
+section{padding:40px 0;border-top:1px solid var(--border)}
+h2{font-size:1.7rem;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.1rem}.card p{margin:0;color:var(--muted)}
+.ico{font-size:1.8rem;margin-bottom:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.ex ol{margin:10px 0;padding-left:20px;color:var(--muted)}
+.ex .meta{font-size:.85rem;color:var(--accent);font-weight:600}
+.timer{display:flex;align-items:center;gap:10px;margin-top:12px}
+.timer span{font-variant-numeric:tabular-nums;font-weight:700;min-width:3ch}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.warn{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:8px}
+.warn ul{margin:8px 0 0;padding-left:20px}
+.gif{background:var(--soft);border-radius:10px;height:110px;display:flex;justify-content:center;margin-bottom:12px}
+.fg{height:100%;width:auto}
+.s{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.s2{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.6}
+.fg g,.fg .pl,.fg .pr{transform-box:view-box;animation-duration:1.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.tuck .hd{transform-origin:50px 32px;animation-name:tuck}
+.side .hd{transform-origin:50px 32px;animation-name:side}
+.roll .ar{animation-name:roll}
+.open .bd{animation-name:open}
+.flex .hn{transform-origin:74px 42px;animation-name:flex}
+.glide .hn{transform-origin:72px 42px;animation-name:glide}
+.cat .bd{transform-origin:50px 62px;animation-name:cat}
+.cat .hd{transform-origin:50px 32px;animation-name:catH}
+.twist .bd{transform-origin:50px 62px;animation-name:twist}
+.stand .bd{animation-name:stand}
+.eye .pl{animation-name:pl}.eye .pr{animation-name:pr}
+@keyframes tuck{to{transform:translateX(-6px)}}
+@keyframes side{to{transform:rotate(-22deg)}}
+@keyframes roll{to{transform:translateY(-6px)}}
+@keyframes open{to{transform:translateX(5px)}}
+@keyframes flex{to{transform:rotate(55deg)}}
+@keyframes glide{to{transform:scaleX(.5)}}
+@keyframes cat{to{transform:rotate(7deg)}}
+@keyframes catH{to{transform:rotate(-14deg)}}
+@keyframes twist{to{transform:scaleX(.5)}}
+@keyframes stand{to{transform:translateY(-12px)}}
+@keyframes pl{to{transform:translateX(1.4px)}}
+@keyframes pr{to{transform:translateX(-1.4px)}}
+@media (prefers-reduced-motion:reduce){.fg *{animation:none!important}}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><b>🌿 MoveWell Campus</b>
+<div><a href="#exercises">Exercises</a><a href="#workstation">Workstation</a><a href="#plan">Daily plan</a><a href="#help">Get help</a></div></nav></div></header>
+
+<main>
+<div class="wrap hero">
+<h1>A digital physiotherapy toolkit for university staff</h1>
+<p>Lecturers, researchers, administrators and technicians spend long hours sitting, typing and marking. These short routines and checklists help you reduce neck, back and wrist strain, wherever you work.</p>
+<p><a class="btn" href="#exercises">Start moving</a> <a class="btn alt" href="#workstation">Check my workstation</a></p>
+</div>
+
+<section><div class="wrap">
+<h2>Who it’s for</h2><p class="lead">Different roles, different strains.</p>
+<div class="grid">
+<div class="card"><div class="ico">🎓</div><h3>Academics</h3><p>Long marking sessions, lecture-hall standing and laptop-on-sofa working.</p></div>
+<div class="card"><div class="ico">💻</div><h3>Administrators</h3><p>Full days at a desk with repetitive mouse and keyboard use.</p></div>
+<div class="card"><div class="ico">🔬</div><h3>Lab &amp; technical staff</h3><p>Prolonged standing, bending and fine motor tasks.</p></div>
+<div class="card"><div class="ico">🏠</div><h3>Hybrid workers</h3><p>Switching between campus, home and travel setups.</p></div>
+</div></div></section>
+
+<section id="exercises"><div class="wrap">
+<h2>Micro-break exercises</h2><p class="lead">Pick an area, then use the timer. Each takes about a minute and needs no equipment.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="exlist"></div>
+</div></section>
+
+<section id="workstation"><div class="wrap">
+<h2>Workstation self-check</h2><p class="lead">Tick what already applies to you. Your progress is remembered on this device.</p>
+<div class="bar"><i id="bar"></i></div><p id="score" class="lead"></p>
+<div id="checks" class="card"></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<h2>A simple daily rhythm</h2><p class="lead">Little and often beats one long session.</p>
+<div class="grid">
+<div class="card"><h3>Every 30 minutes</h3><p>Stand up, roll your shoulders and look at something far away for 20 seconds.</p></div>
+<div class="card"><h3>Every 2 hours</h3><p>Take one full exercise from above, plus a short walk to refill water.</p></div>
+<div class="card"><h3>End of day</h3><p>Two minutes of gentle back and hip stretches before you leave.</p></div>
+<div class="card"><h3>Meetings</h3><p>Take calls standing or walking where you can, and alternate positions.</p></div>
+</div></div></section>
+
+<section id="help"><div class="wrap">
+<h2>When to seek professional help</h2>
+<div class="warn"><strong>Stop and speak to a doctor or physiotherapist if you notice:</strong>
+<ul><li>Pain that is sharp, worsening, or lasts more than a couple of weeks</li>
+<li>Numbness, tingling or weakness in arms, hands or legs</li>
+<li>Pain that wakes you at night</li>
+<li>Any symptoms after an injury or fall</li></ul></div>
+<p class="lead" style="margin-top:16px">Check whether your university offers occupational health or a workstation assessment through HR or the staff wellbeing team.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">This toolkit offers general wellbeing information and is not medical advice. Stop any exercise that causes pain and consult a qualified professional about persistent symptoms.</div></footer>
+
+<script>
+const EX=[
+{a:"Neck",n:"Chin tucks",s:30,t:["Sit tall, eyes level.","Glide your chin straight back, as if making a double chin.","Hold 3 seconds, release, repeat 8 times."]},
+{a:"Neck",n:"Side neck stretch",s:60,t:["Drop your right ear toward your shoulder.","Keep the opposite shoulder relaxed down.","Hold 20 seconds each side, breathing slowly."]},
+{a:"Shoulders",n:"Shoulder rolls",s:30,t:["Lift shoulders toward ears.","Roll them back and down in a slow circle.","Do 10 rolls, then 10 forward."]},
+{a:"Shoulders",n:"Doorway chest opener",s:45,t:["Place forearms on a door frame at shoulder height.","Step through gently until you feel a stretch across the chest.","Hold 30 seconds, keep ribs down."]},
+{a:"Wrists",n:"Wrist flexor stretch",s:60,t:["Extend one arm, palm up.","With the other hand, gently draw fingers down.","Hold 20 seconds, then switch."]},
+{a:"Wrists",n:"Tendon glides",s:45,t:["Start with fingers straight, then hook, fist, and flat fist.","Move slowly through each shape.","Repeat 5 times per hand."]},
+{a:"Back",n:"Seated cat–cow",s:45,t:["Hands on knees, sitting tall.","Arch your back and look up as you breathe in.","Round your back and tuck your chin as you breathe out. Repeat 8 times."]},
+{a:"Back",n:"Seated spinal twist",s:60,t:["Sit tall, feet flat.","Rotate gently, holding the chair back for support.","Hold 20 seconds each side without forcing."]},
+{a:"Legs & eyes",n:"Sit-to-stand",s:45,t:["Stand from your chair without using your hands.","Lower slowly with control.","Repeat 10 times."]},
+{a:"Legs & eyes",n:"20-20-20 eye break",s:20,t:["Look at something at least 20 feet (6 m) away.","Blink slowly and softly.","Hold for 20 seconds."]}];
+const FIG={"Chin tucks":"tuck","Side neck stretch":"side","Shoulder rolls":"roll","Doorway chest opener":"open","Wrist flexor stretch":"flex","Tendon glides":"glide","Seated cat–cow":"cat","Seated spinal twist":"twist","Sit-to-stand":"stand","20-20-20 eye break":"eye"};
+function fig(n){const k=FIG[n];
+ let arms='<g class="ar"><path d="M50 38l-9 10 4 12M50 38l9 10-4 12" class="s"/></g>';
+ if(k==="open")arms='<g class="ar"><path d="M50 38l-14-2v-14M50 38l14-2v-14" class="s"/></g>';
+ if(k==="flex")arms='<path d="M50 38l-9 10 4 12M50 38l24 4" class="s"/><g class="hn"><path d="M74 42h10" class="s"/></g>';
+ if(k==="glide")arms='<path d="M50 38l-9 10 4 12M50 38l22 4" class="s"/><g class="hn"><rect x="72" y="37" width="12" height="10" rx="4" class="s"/></g>';
+ let head='<g class="hd"><circle cx="50" cy="22" r="8" class="s"/></g>';
+ if(k==="eye")head='<g class="hd"><circle cx="50" cy="22" r="11" class="s"/><circle cx="45" cy="22" r="3.2" class="s" style="stroke-width:1.5"/><circle cx="55" cy="22" r="3.2" class="s" style="stroke-width:1.5"/></g><circle class="pl" cx="45" cy="22" r="1.3" fill="var(--accent)"/><circle class="pr" cx="55" cy="22" r="1.3" fill="var(--accent)"/>';
+ const door=k==="open"?'<path d="M36 12v74M64 12v74" class="s2"/>':'';
+ return `<svg viewBox="0 0 100 92" class="fg ${k}" aria-hidden="true">${door}<path d="M30 64h38M32 64v22M66 64v22" class="s2"/><path d="M50 62h20v24" class="s"/><g class="bd"><path d="M50 31v31" class="s"/>${head}${arms}</g></svg>`}
+const areas=["All",...new Set(EX.map(e=>e.a))];let cur="All",tm=null;
+const tabs=document.getElementById("tabs"),list=document.getElementById("exlist");
+function draw(){
+ tabs.innerHTML="";areas.forEach(a=>{const b=document.createElement("button");b.className="tab";b.textContent=a;b.setAttribute("aria-pressed",a===cur);b.onclick=()=>{cur=a;draw()};tabs.appendChild(b)});
+ list.innerHTML="";EX.filter(e=>cur==="All"||e.a===cur).forEach((e,i)=>{
+  const d=document.createElement("div");d.className="card ex";
+  d.innerHTML=`<div class="gif">${fig(e.n)}</div><div class="meta">${e.a} · ${e.s}s</div><h3>${e.n}</h3><ol>${e.t.map(x=>`<li>${x}</li>`).join("")}</ol><div class="timer"><button class="btn alt">Start timer</button><span>${e.s}s</span></div>`;
+  const btn=d.querySelector("button"),sp=d.querySelector("span");
+  btn.onclick=()=>{clearInterval(tm);let n=e.s;sp.textContent=n+"s";btn.textContent="Restart";
+   tm=setInterval(()=>{n--;sp.textContent=n>0?n+"s":"Done ✓";if(n<=0)clearInterval(tm)},1000)};
+  list.appendChild(d)})}
+draw();
+const C=["Screen top is at or slightly below eye level","Elbows bent about 90° with shoulders relaxed","Feet flat on the floor or a footrest","Lower back supported by the chair","Keyboard and mouse close enough to avoid reaching","Laptop used with an external keyboard or mouse","Screen free of glare from windows or lights","I change position at least every 30–60 minutes"];
+let st=[];try{st=JSON.parse(localStorage.getItem("mw-checks")||"[]")}catch(e){}
+const box=document.getElementById("checks");
+function upd(){const n=st.length;document.getElementById("bar").style.width=(n/C.length*100)+"%";
+ document.getElementById("score").textContent=n===C.length?"Great setup! Keep moving through the day.":n+" of "+C.length+" in place. Pick one unticked item to fix this week."}
+C.forEach((t,i)=>{const l=document.createElement("label");l.className="check";
+ l.innerHTML=`<input type="checkbox"><span>${t}</span>`;const c=l.querySelector("input");c.checked=st.includes(i);
+ c.onchange=()=>{st=c.checked?[...st,i]:st.filter(x=>x!==i);try{localStorage.setItem("mw-checks",JSON.stringify(st))}catch(e){}upd()};
+ box.appendChild(l)});upd();
+</script>
+</body>
+</html>
